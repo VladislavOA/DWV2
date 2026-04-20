@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Traffic Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div id="globe-container"></div>
+
+    <div class="hud top-left">
+        <h3>Traffic Trend</h3>
+        <div class="chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="hud top-right">
+        <h3>Live Packets (Top 10)</h3>
+        <div id="packetList"></div>
+    </div>
+
+    <div class="controls-container">
+        <button id="playBtn">PLAY</button>
+        <div class="slider-group">
+            <div class="timeline-header">
+                <span class="label">Timeline</span>
+                <span id="timeDisplay" class="time-display">00:00 / 10:00</span>
+            </div>
+            <input type="range" id="timeline" min="0" max="600" value="0">
+        </div>
+        <div class="speed-group">
+            <span class="label">Speed</span>
+            <select id="speedSelect">
+                <option value="1">1x</option>
+                <option value="2">2x</option>
+                <option value="5">5x</option>
+                <option value="10">10x</option>
+            </select>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
